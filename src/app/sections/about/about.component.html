@@ -1,0 +1,68 @@
+<div style="overflow: hidden; background-color: var(--bg); background-image: linear-gradient(rgba(var(--grid-rgb), .055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--grid-rgb), .055) 1px, transparent 1px); background-size: 48px 48px; color: var(--tx); font-family: Inter, system-ui, sans-serif; ">
+  <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 44px 40px 64px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em">
+      <span style="color: var(--cy)">§02 · MODEL_CARD.MD</span><a class="nx" href="#experience">next: experience →</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <h2 class="sec-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.025em">Model card: <span style="color: var(--vi)">raghuveer-v2026</span></h2>
+      <p style="margin: 0 0 6px; max-width: 430px; font-size: 17px; line-height: 1.55; color: var(--tx2)">Every good release ships with one: what I am for, what I was trained on, and my known limitations.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 34px; align-items: flex-start">
+      <div style="flex: 1 1 600px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--raise)">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cy); color: var(--bg); background: var(--cy); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700">software-engineering</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--vi); color: var(--bg); background: var(--vi); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700">machine-learning</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cy); color: var(--cy); background: transparent; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700">full-stack</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--vi); color: var(--vi); background: transparent; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700">llm-agents</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--am); color: var(--am); background: transparent; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700">cricket</span></div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">↓ {{ v.views }} views today</span>
+        </div>
+        @for (r of v.rows; track $index) {
+          <div class="row mc" style="display: flex; gap: 20px; padding: 16px 20px; border-bottom: 1px solid var(--line)">
+            <div style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3); padding-top: 3px">{{ r.k }}</div>
+            <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 1.6; color: var(--tx)">{{ r.v }}</div>
+          </div>
+        }
+        <div style="padding: 14px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">citation: Draksharam, R. (2026). <i style="color: var(--tx2)">Probably the friendliest engineer in your pipeline.</i></div>
+      </div>
+
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 20px 20px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Attention map</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">head {{ v.head }} of 3 · <span style="color: var(--cy)">{{ v.headName }}</span></div>
+          </div>
+          <div [appFit]="v.twn" attr.style="position: relative; width: {{ v.tw }}; max-width: 100%; margin: 16px auto 0">
+            <svg attr.width="{{ v.twn }}" height="96" attr.viewBox="0 0 {{ v.twn }} 96" aria-hidden="true" style="display: block; overflow: visible">
+              @for (a of v.arcs; track $index) {<path attr.d="{{ a.d }}" pathLength="100" fill="none" stroke-linecap="round" stroke-dasharray="100" attr.style="{{ a.style }}"></path>}
+            </svg>
+            <div style="display: flex; gap: 8px">
+              @for (t of v.tokens; track $index) {<span attr.style="flex: 0 0 auto; box-sizing: border-box; text-align: center; padding: 9px 0; border-radius: 10px; font-weight: 700; font-size: 14px; transition: background .5s, color .5s, box-shadow .5s, border-color .5s; {{ t.style }}">{{ t.w }}</span>}
+            </div>
+          </div>
+          <p style="margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--tx2)">{{ v.headNote }}</p>
+        </div>
+
+        <div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 20px 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Training curve</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">loss = confusion · lr schedule = coffee</div>
+          </div>
+          <div appFit="520" style="position: relative; width: 520px; max-width: 100%; height: 210px; margin-top: 12px; overflow: hidden">
+            <svg width="520" height="210" viewBox="0 0 520 210" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+              <path d="M30 20 L30 185 L510 185" fill="none" stroke="var(--dim)" stroke-width="1.5"></path>
+              <path d="M30 169 L40 159 L50 147 L60 152 L70 130 L80 131 L90 132 L100 113 L110 115 L120 111 L130 97 L140 98 L150 99 L160 91 L170 92 L180 80 L190 79 L200 74 L210 77 L220 80 L230 73 L240 73 L250 66 L260 69 L270 59 L280 60 L290 63 L300 62 L310 57 L320 53 L330 53 L340 52 L350 52 L360 56 L370 49 L380 54 L390 53 L400 46 L410 48 L420 48 L430 44 L440 47 L450 49 L460 44 L470 46 L480 43 L490 46 L500 47" fill="none" stroke="var(--base)" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path d="M30 169 L40 159 L50 147 L60 152 L70 130 L80 131 L90 132 L100 113 L110 115 L120 111 L130 97 L140 98 L150 99 L160 91 L170 92 L180 80 L190 79 L200 74 L210 77 L220 80 L230 73 L240 73 L250 66 L260 69 L270 59 L280 60 L290 63 L300 62 L310 57 L320 53 L330 53 L340 52 L350 52 L360 56 L370 49 L380 54 L390 53 L400 46 L410 48 L420 48 L430 44 L440 47 L450 49 L460 44 L470 46 L480 43 L490 46 L500 47" fill="none" stroke="var(--vi)" stroke-width="2.5" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" style="filter: drop-shadow(0 0 5px rgba(var(--vi-rgb), .8)); animation: drA 9s linear infinite"></path>
+            </svg>
+            <div aria-hidden="true" style="position: absolute; left: 36px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">loss</div>
+            <div aria-hidden="true" style="position: absolute; left: 30px; top: 190px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">2018</div>
+            <div aria-hidden="true" style="position: absolute; right: 6px; top: 190px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">2026</div>
+            @for (m of v.markers; track $index) {
+              <div attr.style="position: absolute; left: {{ m.x }}; top: {{ m.y }}">
+                <span attr.style="position: absolute; left: -5px; top: -5px; width: 8px; height: 8px; border: 1.5px solid var(--cy); border-radius: 50%; animation: mpop 9s infinite; animation-delay: {{ m.d }}"></span>
+                <span attr.style="position: absolute; left: 0; {{ m.ly }}; white-space: nowrap; padding: 2px 7px; background: var(--raise); border: 1px solid var(--line); color: var(--tx); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; opacity: 0; transform: translateX(-50%); animation: lab 9s infinite; animation-delay: {{ m.d }}">{{ m.lab }}</span>
+              </div>
+            }
+            <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 14px var(--cy); offset-path: path('M30 169 L40 159 L50 147 L60 152 L70 130 L80 131 L90 132 L100 113 L110 115 L120 111 L130 97 L140 98 L150 99 L160 91 L170 92 L180 80 L190 79 L200 74 L210 77 L220 80 L230 73 L240 73 L250 66 L260 69 L270 59 L280 60 L290 63 L300 62 L310 57 L320 53 L330 53 L340 52 L350 52 L360 56 L370 49 L380 54 L390 53 L400 46 L410 48 L420 48 L430 44 L440 47 L450 49 L460 44 L470 46 L480 43 L490 46 L500 47'); offset-rotate: 0deg; animation: ride 9s linear infinite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

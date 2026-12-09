@@ -1,0 +1,52 @@
+<div style="overflow: hidden; background-color: var(--bg); background-image: linear-gradient(rgba(var(--grid-rgb), .055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--grid-rgb), .055) 1px, transparent 1px); background-size: 48px 48px; color: var(--tx); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div class="wrap" style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 44px 40px 56px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em">
+      <span style="color: var(--cy)">§08 · INFERENCE/</span><a class="nx" href="#home">back to the top →</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <h2 class="sec-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.025em">Call the endpoint.</h2>
+      <p style="margin: 0 0 6px; max-width: 430px; font-size: 17px; line-height: 1.55; color: var(--tx2)">Latency: usually under a day. Rate limit: none for interesting problems in software or ML.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 26px; margin-top: 30px; align-items: flex-start">
+      <div style="flex: 1 1 640px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); border-color: var(--cline); box-shadow: 0 0 0 1px rgba(var(--cy-rgb), .1), 0 30px 80px -40px rgba(var(--cy-rgb), .45); overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; background: var(--raise); border-bottom: 1px solid var(--line)">
+          <span style="padding: 4px 10px; border-radius: 8px; background: var(--em); color: var(--on-em); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">POST</span>
+          <span style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px">/v1/say-hi</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">{{ v.status }}</span>
+          <button type="button" class="go" (click)="v.send($event)" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; background: var(--cy); color: var(--on-cy); border: 0; border-radius: 10px; font: 700 14px Inter, sans-serif; cursor: pointer">@if (v.busy) {<span style="width: 12px; height: 12px; border: 2px solid rgba(var(--on-cy-rgb), .3); border-top-color: var(--on-cy); border-radius: 50%; animation: spin .7s linear infinite"></span>}Send request</button>
+        </div>
+        <div style="padding: 16px 20px 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">REQUEST BODY</div>
+        <pre style="margin: 0; padding: 0 20px 16px; min-height: 112px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap">@for (s of v.req; track $index) {<span attr.style="color: {{ s.c }}">{{ s.t }}</span>}</pre>
+        <div style="padding: 12px 20px 6px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)"><span>RESPONSE</span><span attr.style="color: {{ v.codeColor }}">{{ v.code }}</span></div>
+        <pre style="margin: 0; padding: 0 20px 20px; min-height: 250px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap">@for (s of v.res; track $index) {<span attr.style="color: {{ s.c }}">{{ s.t }}</span>}<span style="display: inline-block; width: 8px; height: 16px; vertical-align: -3px; background: var(--cy); animation: blink 1s steps(1) infinite"></span></pre>
+      </div>
+
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); overflow: hidden">
+          <div style="padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--raise); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">Or skip the API</div>
+          <button type="button" class="clr" (click)="v.copy($event)" style="display: flex; width: 100%; align-items: center; gap: 14px; padding: 16px 20px; background: transparent; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; font: inherit; color: inherit">
+            <span style="flex: 0 0 82px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">EMAIL</span>
+            <span style="flex: 1; min-width: 0; font-weight: 700; font-size: 16px; overflow-wrap: anywhere">s.r.draksharam&#64;gmail.com</span>
+            <span style="flex-shrink: 0; padding: 4px 9px; border-radius: 8px; background: var(--cy); color: var(--on-cy); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700">{{ v.copyLabel }}</span>
+          </button>
+          <a class="clr" href="https://www.linkedin.com/in/raghuveer-draksharam/" style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); text-decoration: none"><span style="flex: 0 0 82px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">LINKEDIN</span><span style="flex: 1; font-weight: 700; font-size: 16px">raghuveer-draksharam</span><span style="color: var(--cy)">↗</span></a>
+          <a class="clr" href="https://github.com/raghuveer88" style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); text-decoration: none"><span style="flex: 0 0 82px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">GITHUB</span><span style="flex: 1; font-weight: 700; font-size: 16px">raghuveer88</span><span style="color: var(--cy)">↗</span></a>
+          <a class="clr" href="tel:+17138060579" style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); text-decoration: none"><span style="flex: 0 0 82px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">PHONE</span><span style="flex: 1; font-weight: 700; font-size: 16px">+1 (713) 806-0579</span></a>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 16px 20px"><span style="flex: 0 0 82px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">BASED IN</span><span style="flex: 1; font-weight: 700; font-size: 16px">Stony Brook, NY</span></div>
+        </div>
+        <a class="ghost" href="#ask" style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border: 1px solid var(--vib); background: rgba(var(--vi-rgb), .08); border-radius: 18px; text-decoration: none">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="var(--vi)"></path></svg>
+          <span style="flex: 1"><span style="display: block; font-weight: 700; font-size: 16px">Prefer to chat first?</span><span style="display: block; margin-top: 2px; font-size: 14px; color: var(--tx2)">Ask my AI twin about roles, projects or skills.</span></span>
+          <span style="color: var(--vi); font-weight: 700">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer style="margin-top: auto; border-top: 1px solid var(--line); background: rgba(var(--card-rgb), .9)">
+    <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 14px 30px; flex-wrap: wrap; font-size: 14px; color: var(--tx2)">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: var(--tx)">raghuveer<span style="color: var(--vi)">.embed()</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: var(--tx3)">© {{ year }} Raghuveer Draksharam</span></span>
+      <span>Built with Angular. Powered by curiosity and a fair amount of coffee.</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--em)">No jokes were harmed in the clustering of this website.</span>
+    </div>
+  </footer>
+</div>

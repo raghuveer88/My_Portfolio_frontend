@@ -1,72 +1,54 @@
-# Raghuveer Portfolio (Angular) + Flask Chatbot Backend
+# Raghuveer Draksharam · portfolio (Angular)
 
-This is your portfolio site converted from plain HTML/JS into an Angular app, plus the same Flask chatbot backend.
+Single-page portfolio, "latent space" design: Software + ML engineer, with a dark and a light theme.
 
-## Folder structure
-
-- `src/` – Angular frontend
-- `backend/` – Flask API (`/api/health`, `/api/chat`)
-- `data/knowledge/` – knowledge sources for the chatbot (easy to update)
-  - `resume.txt`
-  - `linkedin.txt`
-  - `profile.json`
+Live: https://raghuveer-draksharam.netlify.app/
 
 ## Run locally
 
-### 1) Start the Flask backend
-
-```bash
-cd backend
-
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-Create `backend/.env` (you can copy from `.env.example` if present) and set:
-
-- `OPENAI_API_KEY=...`
-
-Then run:
-
-```bash
-python app.py
-```
-
-Backend:
-- http://127.0.0.1:5000/api/health
-
-### 2) Start the Angular frontend
-
-In a new terminal at the project root:
-
 ```bash
 npm install
-npm start
+npm start            # http://localhost:4200
 ```
 
-Frontend:
-- http://localhost:4200
+Production build (uses `src/environments/environment.prod.ts`, so the chat talks to the deployed backend):
 
-The chat widget calls the Flask backend at:
-- `http://localhost:5000/api/chat`
+```bash
+npx ng build --configuration production
+```
 
-If you deploy the backend later, update:
-- `src/app/chat/chat.service.ts` (`apiUrl` field)
+Note: plain `ng build` uses the **development** configuration (see `defaultConfiguration` in `angular.json`), where the chat points at `http://localhost:5000`. Make sure the hosting build command uses `--configuration production`.
 
-## Updating knowledge (LinkedIn / Resume)
+## What's where
 
-Replace these files and restart the backend:
+```
+src/
+  index.html                 picks the theme before first paint (saved choice, else system setting)
+  styles.css                 page, nav, responsive rules, reduced-motion
+  styles/tokens.css          theme colours as CSS variables (dark + light)
+  styles/sections.css        animations and hover styles used by the sections
+  app/
+    app.component.*          page shell: nav, the eight sections, phone "Ask my AI twin" button
+    layout/nav.component.*   sticky nav, scroll-spy, theme toggle, phone menu
+    core/theme.service.ts    dark/light toggle, remembered in localStorage
+    core/dc-section.ts       base class: a section keeps `state`, `renderVals()` turns it into what the template shows (`v`); timelines start when the section scrolls into view
+    core/fit.directive.ts    scales fixed-size visuals (plots, graph) to fit narrow screens
+    sections/
+      hero/ hero-mobile/     intro + the latent space (Random init / Embed my name / Software ∩ ML)
+      about/                 model card, attention map, training curve
+      experience/            timeline + roles and dates (company, title, dates only)
+      projects/              "ask my projects anything" re-ranking demo + embedding map
+      skills/                tools ↔ projects graph
+      results/               leaderboard, podium, Reviewer #2
+      ask/                   "Ask my AI twin": real chat with the backend
+      contact/               the say-hi "endpoint", direct links, footer
+    chat/                    ChatService (POST /api/chat) and session history
+```
 
-- `data/knowledge/resume.txt`
-- `data/knowledge/linkedin.txt`
-- `data/knowledge/profile.json`
+**Editing text:** each section's words live in its `*.component.html` (static text) or at the top of its `*.component.ts` (lists such as projects, skills, chat chips).
 
-## Notes
+**Colours:** never hard-code a hex in a section. Use the variables in `styles/tokens.css` (`var(--cy)` software, `var(--vi)` ML, `var(--pk)` both, `var(--tx)`, `var(--card)`, …) so both themes keep working.
 
-- Chat history is stored in `sessionStorage` and persists until refresh (same as before).
-- Theme toggle uses `data-theme` on `<html>` and `<body>` (same CSS variable approach).
+## AI twin backend
+
+`src/app/chat/chat.service.ts` posts `{ messages: [{ role, content }] }` to `${environment.apiBase}/api/chat` and expects `{ reply }`. The backend lives in the separate `my_portfolio_vercel_backend` repo (Flask on Vercel).

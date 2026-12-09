@@ -1,0 +1,73 @@
+<div style="overflow: hidden; background-color: var(--bg); background-image: linear-gradient(rgba(var(--grid-rgb), .055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--grid-rgb), .055) 1px, transparent 1px); background-size: 48px 48px; color: var(--tx); font-family: Inter, system-ui, sans-serif; ">
+  <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 44px 40px 64px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em">
+      <span style="color: var(--cy)">§04 · RETRIEVAL/</span><a class="nx" href="#skills">next: skills →</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <h2 class="sec-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.025em">Ask my projects anything.</h2>
+      <p style="margin: 0 0 6px; max-width: 430px; font-size: 17px; line-height: 1.55; color: var(--tx2)">A tiny retrieval demo. Pick a query and the projects re-rank themselves by similarity, software on one side, ML on the other.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; margin-top: 30px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); border-color: var(--line2); box-shadow: 0 0 0 1px rgba(var(--cy-rgb), .08), 0 20px 60px -30px rgba(var(--cy-rgb), .35)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cy)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <div style="flex: 1; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 24px; white-space: nowrap; overflow: hidden">{{ v.typed }}<span style="display: inline-block; width: 2px; height: 26px; margin-left: 2px; vertical-align: -4px; background: var(--cy); animation: blink 1s steps(1) infinite"></span></div>
+      <span class="qmeta" style="flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">{{ v.meta }}</span>
+    </div>
+    <div role="group" aria-label="Example queries" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+      @for (c of v.chips; track $index) {<button type="button" class="chip" (click)="c.pick($event)" attr.style="padding: 8px 14px; border-radius: 999px; font: 600 14px Inter, sans-serif; cursor: pointer; {{ c.style }}">{{ c.label }}</button>}
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 26px; margin-top: 24px; align-items: flex-start">
+      <div style="flex: 1 1 600px; min-width: 0">
+        <div class="plist" style="position: relative; height: calc(9 * var(--row-step) - 10px)">
+          @for (p of v.items; track $index) {
+            <div class="it" attr.style="position: absolute; left: 0; right: 0; height: calc(var(--row-step) - 10px); box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 12px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; {{ p.style }}">
+              <div style="flex: 0 0 38px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: var(--tx3)">#{{ p.rank }}</div>
+              <div style="flex: 1; min-width: 0">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 700; font-size: 16px">{{ p.title }}</span><span attr.style="padding: 2px 7px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; {{ p.badge }}">{{ p.kind }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">{{ p.meta }}</span></div>
+                <div style="margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--tx2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{ p.sub }}</div>
+              </div>
+              <div style="flex: 0 0 120px">
+                <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700"><span style="color: var(--tx3)">cos</span><span>{{ p.score }}</span></div>
+                <div style="margin-top: 5px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden"><div attr.style="height: 100%; border-radius: 3px; transition: width .75s cubic-bezier(.6,0,.2,1); background: {{ p.c }}; box-shadow: 0 0 8px {{ p.c }}; width: {{ p.bar }}"></div></div>
+                @if (p.hasLink) {<a class="cl" attr.href="{{ p.link }}" style="display: inline-block; margin-top: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--tx2); text-decoration: none">code ↗</a>}
+                @if (p.noLink) {<span style="display: inline-block; margin-top: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">campus build</span>}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div style="flex: 0 1 520px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 20px 20px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Embedding space</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)"><span style="color: var(--am)">★</span> your query</div>
+        </div>
+        <div appFit="480" style="position: relative; width: 480px; max-width: 100%; height: 460px; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--plot)">
+          <div aria-hidden="true" style="position: absolute; left: 32%; top: 52%; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; border: 1.5px dashed rgba(var(--cy-rgb), .5); background: rgba(var(--cy-rgb), .045)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 68%; top: 52%; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; border: 1.5px dashed rgba(var(--vi-rgb), .55); background: rgba(var(--vi-rgb), .045)"></div>
+          <div aria-hidden="true" style="position: absolute; left: 32%; top: 12px; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--cy)">SOFTWARE</div>
+          <div aria-hidden="true" style="position: absolute; left: 68%; top: 12px; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--vi)">MACHINE LEARNING</div>
+          <svg width="480" height="460" viewBox="0 0 480 460" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+            @for (l of v.lines; track $index) {<path attr.d="{{ l.d }}" pathLength="100" fill="none" stroke="var(--am)" stroke-width="1.8" stroke-dasharray="100" stroke-linecap="round" attr.style="{{ l.style }}"></path>}
+          </svg>
+          @for (q of v.pts; track $index) {
+            <div attr.style="position: absolute; left: {{ q.x }}; top: {{ q.y }}">
+              @if (q.top) {<span attr.style="position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{ q.c }}; animation: ring 1.4s ease-out infinite"></span>}
+              <span attr.style="position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; transition: transform .5s, box-shadow .5s; background: {{ q.c }}; {{ q.dot }}"></span>
+              <span attr.style="position: absolute; top: -8px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; transition: opacity .5s, color .5s; {{ q.lab }}">{{ q.name }}</span>
+            </div>
+          }
+          <div aria-hidden="true" attr.style="position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; transition: left .8s cubic-bezier(.6,0,.2,1), top .8s cubic-bezier(.6,0,.2,1); filter: drop-shadow(0 0 8px rgba(var(--am-rgb), .8)); {{ v.star }}">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="var(--am)" stroke="var(--bg)" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: var(--tx2)">
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--cy)"></span>software</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--vi)"></span>machine learning</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--pk)"></span>both</span>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--tx2)">{{ v.note }}</p>
+      </div>
+    </div>
+  </div>
+</div>
