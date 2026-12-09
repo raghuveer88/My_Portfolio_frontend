@@ -3,8 +3,8 @@ import { Injectable, signal } from '@angular/core';
 export type Theme = 'dark' | 'light';
 
 /**
- * Dark/light theme. index.html picks the first theme before Angular boots
- * (saved choice, else the visitor's system setting) so there is no flash.
+ * Dark/light theme. Light is the default; index.html applies the visitor's
+ * saved choice (if any) before Angular boots, so there is no flash.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -24,8 +24,7 @@ export class ThemeService {
 
   private initial(): Theme {
     const t = document.documentElement.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return t === 'dark' ? 'dark' : 'light';
   }
 
   private apply(t: Theme): void {

@@ -23,7 +23,7 @@ Note: plain `ng build` uses the **development** configuration (see `defaultConfi
 
 ```
 src/
-  index.html                 picks the theme before first paint (saved choice, else system setting)
+  index.html                 applies the theme before first paint (visitor's saved choice, else light)
   styles.css                 page, nav, responsive rules, reduced-motion
   styles/tokens.css          theme colours as CSS variables (dark + light)
   styles/sections.css        animations and hover styles used by the sections
