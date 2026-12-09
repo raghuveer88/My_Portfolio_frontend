@@ -21,12 +21,7 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets",
-              {
-                "glob": "**/*",
-                "input": "src/data",
-                "output": "data"
-              }
+              "src/assets"
             ],
             "styles": [
               "src/styles.css"
