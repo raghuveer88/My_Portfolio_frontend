@@ -1,0 +1,81 @@
+<div style="overflow: hidden; background-color: var(--bg); background-image: linear-gradient(rgba(var(--grid-rgb), .055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--grid-rgb), .055) 1px, transparent 1px); background-size: 48px 48px; color: var(--tx); font-family: Inter, system-ui, sans-serif; ">
+  <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 44px 40px 64px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em">
+      <span style="color: var(--cy)">§03 · RUNS/</span><a class="nx" href="#projects">next: projects →</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <h2 class="sec-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.025em">Experience.</h2>
+      <p style="margin: 0 0 6px; max-width: 430px; font-size: 17px; line-height: 1.55; color: var(--tx2)">Company, role and dates. The interesting details are better in conversation, and I'm happy to walk through any of it.</p>
+    </div>
+    <div style="margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 22px 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Timeline</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--tx2)"><span style="width: 18px; height: 8px; border-radius: 4px; background: var(--cy)"></span>work</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--tx2)"><span style="width: 18px; height: 8px; border-radius: 4px; background: var(--vi)"></span>education</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span style="color: var(--tx3)">replaying</span><span style="padding: 4px 10px; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; min-width: 70px; text-align: center; color: var(--am)">{{ v.when }}</span></div>
+      </div>
+      <div class="gantt" style="position: relative; margin-top: 16px; padding-left: 150px">
+        @for (l of v.lanes; track $index) {
+          <div style="position: relative; height: 36px; margin-bottom: 8px">
+            <div class="gl" style="position: absolute; left: -150px; top: 0; width: 140px; height: 36px; display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--tx2)">{{ l.name }}</div>
+            <div attr.style="position: absolute; top: 5px; height: 26px; border-radius: 7px; overflow: hidden; background: var(--lane); border: 1px solid var(--line); left: {{ l.left }}; width: {{ l.width }}">
+              <div attr.style="height: 100%; transform-origin: 0 50%; {{ l.fill }}"></div>
+            </div>
+          </div>
+        }
+        <div class="yrs" style="position: relative; height: 22px; border-top: 1px solid var(--dim)">
+          @for (y of v.years; track $index) {<span attr.style="position: absolute; top: 5px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3); left: {{ y.left }}">{{ y.t }}</span>}
+        </div>
+        <div aria-hidden="true" attr.style="position: absolute; top: -6px; bottom: 18px; width: 2px; background: var(--am); box-shadow: 0 0 12px var(--am); {{ v.playhead }}">
+          <span style="position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--am); box-shadow: 0 0 12px var(--am)"></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; align-items: flex-start">
+      <div class="xt" style="flex: 1 1 740px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); overflow: hidden">
+        <div style="display: flex; gap: 16px; padding: 12px 22px; background: var(--raise); border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">
+          <span style="flex: 0 0 104px">STATUS</span><span style="flex: 0 0 200px">COMPANY</span><span style="flex: 1 1 200px">ROLE</span><span style="flex: 0 0 150px">DATES</span>
+        </div>
+        @for (j of v.jobs; track $index) {
+          <div class="tr" attr.style="display: flex; gap: 16px; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); {{ j.row }}">
+            <div style="flex: 0 0 104px"><span attr.style="display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; {{ j.chip }}"><span attr.style="width: 7px; height: 7px; border-radius: 50%; {{ j.dot }}"></span>{{ j.status }}</span></div>
+            <div style="flex: 0 0 200px; display: flex; align-items: center; gap: 12px; min-width: 0">
+              <span attr.style="flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: var(--bg); background: {{ j.c }}">{{ j.mono }}</span>
+              <div style="min-width: 0"><div style="font-weight: 700; font-size: 16px">{{ j.co }}</div><div style="margin-top: 2px; font-size: 12px; color: var(--tx3)">{{ j.loc }}</div></div>
+            </div>
+            <div style="flex: 1 1 200px; font-weight: 600; font-size: 15px; line-height: 1.4">{{ j.role }}</div>
+            <div style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx2)">{{ j.dates }}</div>
+          </div>
+        }
+        <div style="display: flex; gap: 16px; align-items: center; padding: 16px 22px; background: rgba(var(--am-rgb), .05)">
+          <div style="flex: 0 0 104px"><span style="display: inline-flex; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--am); color: var(--am); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; animation: wait 1.8s ease-in-out infinite">queued</span></div>
+          <div style="flex: 0 0 200px; display: flex; align-items: center; gap: 12px"><span style="flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; border: 1.5px dashed var(--am); display: flex; align-items: center; justify-content: center; color: var(--am); font-family: 'Space Grotesk', sans-serif; font-weight: 700">?</span><div style="font-weight: 700; font-size: 16px">Your team</div></div>
+          <div style="flex: 1 1 200px; font-weight: 600; font-size: 15px">Software Engineer / ML Engineer</div>
+          <div style="flex: 0 0 150px"><a class="btn" href="#contact" style="display: inline-block; padding: 9px 14px; background: var(--cy); color: var(--on-cy); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13px">Start this run →</a></div>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 380px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); overflow: hidden">
+        <div style="padding: 12px 22px; background: var(--raise); border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx3)">EDUCATION</div>
+        <div style="padding: 18px 22px; border-bottom: 1px solid var(--line)">
+          <div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><span style="font-weight: 700; font-size: 16px">Stony Brook University</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--vi)">GPA 3.80 / 4.0</span></div>
+          <div style="margin-top: 4px; font-size: 14px; color: var(--tx2)">MS, Computer Science</div>
+          <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">Aug 2024 – May 2026 · Stony Brook, NY</div>
+        </div>
+        <div style="padding: 18px 22px">
+          <div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><span style="font-weight: 700; font-size: 16px">Mahindra University</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--vi)">GPA 8.6 / 10</span></div>
+          <div style="margin-top: 4px; font-size: 14px; color: var(--tx2)">B.Tech, Computer Science and Engineering</div>
+          <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx3)">Aug 2018 – May 2022 · Hyderabad, India</div>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; font-size: 15px; color: var(--tx2)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cy)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16v.5"></path></svg>
+      Curious about what I worked on? Ask me directly, I'm happy to talk it through.
+      <a class="nx" href="#contact" style="color: var(--cy); font-weight: 700">Say hi →</a>
+    </div>
+  </div>
+</div>

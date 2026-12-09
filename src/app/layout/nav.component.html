@@ -1,0 +1,33 @@
+<header class="site-nav">
+  <div class="site-nav__in">
+    <a class="site-nav__logo" href="#home" (click)="go('home')" aria-label="Raghuveer Draksharam, back to top">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="6" cy="7" r="3.2" fill="var(--cy)"></circle><circle cx="19" cy="6" r="3.2" fill="var(--vi)"></circle><circle cx="13" cy="19" r="3.6" fill="var(--pk)"></circle><path d="M6 7 L19 6 L13 19 Z" fill="none" stroke="var(--dim)" stroke-width="1.4"></path></svg>
+      raghuveer<span>.embed()</span>
+    </a>
+    <nav class="site-nav__links" aria-label="Sections">
+      @for (l of links; track l.id) {
+        <a class="nl" [href]="'#' + l.id" (click)="go(l.id)" [class.is-active]="active() === l.id" [attr.aria-current]="active() === l.id ? 'true' : null">{{ l.label }}</a>
+      }
+    </nav>
+    <div class="site-nav__right">
+      <button type="button" class="ghost site-nav__icon" (click)="theme.toggle()" [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" [attr.title]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+        @if (theme.theme() === 'dark') {
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--am)"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="var(--am)" stroke-width="2" stroke-linecap="round"></path></svg>
+        } @else {
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="var(--vi)"></path></svg>
+        }
+      </button>
+      <span class="site-nav__open"><span></span>Open to SWE + ML roles</span>
+      <a class="ghost site-nav__ask" href="#ask" (click)="go('ask')" [class.is-active]="active() === 'ask'"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="var(--vi)"></path></svg>Ask AI</a>
+      <button type="button" class="site-nav__icon site-nav__burger" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-controls="site-menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+  @if (open()) {
+    <nav id="site-menu" class="site-nav__menu" aria-label="Sections">
+      @for (l of links; track l.id) {
+        <a [href]="'#' + l.id" (click)="go(l.id)" [class.is-active]="active() === l.id">{{ l.label }}</a>
+      }
+      <a href="#ask" (click)="go('ask')">Ask my AI twin</a>
+    </nav>
+  }
+</header>

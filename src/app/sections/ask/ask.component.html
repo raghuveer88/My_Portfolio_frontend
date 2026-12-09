@@ -1,0 +1,84 @@
+<div style="overflow: hidden; background-color: var(--bg); background-image: linear-gradient(rgba(var(--grid-rgb), .055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--grid-rgb), .055) 1px, transparent 1px); background-size: 48px 48px; color: var(--tx); font-family: Inter, system-ui, sans-serif; ">
+  <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 44px 40px 64px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em">
+      <span style="color: var(--cy)">§07 · RAGHUVEER_AI</span><a class="nx" href="#contact">next: contact →</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <h2 class="sec-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.025em">Ask my <span style="color: var(--vi)">AI twin.</span></h2>
+      <p style="margin: 0 0 6px; max-width: 430px; font-size: 17px; line-height: 1.55; color: var(--tx2)">RaghuveerAI answers from my resume, LinkedIn and project notes, in my voice. Ask it what a recruiter would.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 26px; margin-top: 30px; align-items: flex-start">
+      <div style="flex: 1 1 700px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); border-color: var(--vline); box-shadow: 0 0 0 1px rgba(var(--vi-rgb), .12), 0 30px 80px -40px rgba(var(--vi-rgb), .55); overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--raise)">
+          <span style="position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: var(--vi); animation: ringp 2s infinite"><img src="assets/profile.jpg" alt="Raghuveer's avatar" style="display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 18%"></span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">RaghuveerAI</div>
+            <div style="display: flex; align-items: center; gap: 7px; margin-top: 2px; font-size: 12px; color: var(--tx2)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--em); animation: pulse 1.8s infinite"></span>{{ v.statusLine }}</div>
+          </div>
+          <span style="flex-shrink: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">gpt-4o-mini</span>
+        </div>
+        <div id="ask-log" aria-live="polite" style="height: 392px; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box"><div aria-hidden="true" style="flex: 1 0 0"></div>
+          @if (v.empty) {
+            <div style="align-self: center; text-align: center; color: var(--tx3); font-size: 14px; margin-bottom: 120px">Pick a question below, or type your own.</div>
+          }
+          @for (m of v.msgs; track $index) {
+            <div attr.style="display: flex; gap: 10px; animation: msgin .3s ease-out both; {{ m.wrap }}">
+              @if (m.bot) {<img src="assets/profile.jpg" alt="" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 1px solid var(--vi)">}
+              <div style="max-width: 78%">
+                <div attr.style="padding: 11px 14px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; {{ m.bubble }}">{{ m.text }}@if (m.thinking) {<span style="display: inline-flex; gap: 4px; align-items: center; color: var(--tx2)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--vi); animation: dots 1s infinite"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--vi); animation: dots 1s .15s infinite"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--vi); animation: dots 1s .3s infinite"></span><span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px">reading my notes…</span></span>}@if (m.caret) {<span style="display: inline-block; width: 7px; height: 15px; margin-left: 2px; vertical-align: -2px; background: var(--vi); animation: blink .9s steps(1) infinite"></span>}</div>
+                @if (m.showSources) {
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; animation: msgin .3s ease-out both">@for (s of m.sources; track $index) {<span style="padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--tx2)">↳ {{ s }}</span>}</div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        <div style="padding: 0 20px 12px; display: flex; flex-wrap: wrap; gap: 8px">
+          @for (c of v.chips; track $index) {<button type="button" class="qc" (click)="c.ask($event)" style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--tx2); font: 600 13px Inter, sans-serif; cursor: pointer">{{ c.label }}</button>}
+        </div>
+        <form (submit)="v.submit($event)" style="display: flex; gap: 10px; padding: 14px 20px 18px; border-top: 1px solid var(--line)">
+          <label for="ask-input" class="sr-only">Ask RaghuveerAI a question</label>
+          <input id="ask-input" type="text" [value]="v.inputVal" (input)="v.onType($event)" placeholder="Ask about roles, projects, skills… or cricket" autocomplete="off" attr.style="flex: 1; min-width: 0; padding: 13px 16px; background: var(--plot); border: 1px solid {{ v.inputBorder }}; border-radius: 12px; color: var(--tx); font: 400 15px Inter, sans-serif; outline: none">
+          <button type="submit" class="snd" aria-label="Send question" style="flex-shrink: 0; width: 48px; border: 0; border-radius: 12px; background: var(--vi); color: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        </form>
+      </div>
+
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 20px">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">How it answers</div>
+          <div style="position: relative; margin-top: 16px; padding-left: 4px">
+            <div aria-hidden="true" style="position: absolute; left: 21px; top: 20px; bottom: 20px; width: 2px; background: var(--line)"></div>
+            <div aria-hidden="true" attr.style="position: absolute; left: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--vi); box-shadow: 0 0 14px var(--vi); transition: top .5s cubic-bezier(.6,0,.2,1); {{ v.pulse }}"></div>
+            @for (s of v.steps; track $index) {
+              <div style="position: relative; display: flex; gap: 14px; align-items: center; height: 58px">
+                <span attr.style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; transition: background .3s, color .3s, box-shadow .3s; {{ s.badge }}">{{ s.n }}</span>
+                <div style="min-width: 0"><div attr.style="font-weight: 700; font-size: 14px; transition: color .3s; {{ s.titleStyle }}">{{ s.t }}</div><div style="margin-top: 2px; font-size: 12px; color: var(--tx3)">{{ s.d }}</div></div>
+              </div>
+            }
+          </div>
+        </div>
+        <div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 20px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">What it reads</div><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--tx3)">{{ v.srcCount }}</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px; min-height: 92px">
+            @for (s of v.srcs; track $index) {
+              <div style="display: flex; gap: 10px; align-items: center; padding: 9px 12px; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; animation: msgin .3s ease-out both">
+                <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" style="flex-shrink: 0"><path d="M2 1h8l4 4v12H2z" fill="none" stroke="var(--cy)" stroke-width="1.4" stroke-linejoin="round"></path><path d="M10 1v4h4" fill="none" stroke="var(--cy)" stroke-width="1.4"></path></svg>
+                <span style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--tx)">{{ s.name }}</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--em)">{{ s.score }}</span>
+              </div>
+            }
+            @if (v.noSrc && false) {<div style="font-size: 13px; color: var(--tx3)">Sources show up here once an answer is done.</div>}
+          </div>
+        </div>
+        <div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(var(--shadow-rgb), calc(.8 * var(--shadow-k))); padding: 18px 20px">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Guardrails</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--tx2)">
+            <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="rgba(var(--em-rgb), .15)" stroke="var(--em)" stroke-width="1.2"></circle><path d="M4.8 8.2 L7 10.3 L11.2 5.8" fill="none" stroke="var(--em)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Answers only from my own documents.</div>
+            <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="rgba(var(--em-rgb), .15)" stroke="var(--em)" stroke-width="1.2"></circle><path d="M4.8 8.2 L7 10.3 L11.2 5.8" fill="none" stroke="var(--em)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Never invents dates, metrics or employers.</div>
+            <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><circle cx="8" cy="8" r="7" fill="rgba(var(--em-rgb), .15)" stroke="var(--em)" stroke-width="1.2"></circle><path d="M4.8 8.2 L7 10.3 L11.2 5.8" fill="none" stroke="var(--em)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Work details? It points you to a real conversation with me.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

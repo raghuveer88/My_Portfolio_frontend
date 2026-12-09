@@ -1,0 +1,78 @@
+<div style="position: relative; overflow: hidden; background-color: var(--bg); background-image: radial-gradient(ellipse 40% 50% at 18% 30%, rgba(var(--cy-rgb), .08), transparent 70%), radial-gradient(ellipse 40% 55% at 80% 55%, rgba(var(--vi-rgb), .11), transparent 70%), linear-gradient(rgba(var(--grid-rgb), .05) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--grid-rgb), .05) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px; color: var(--tx); font-family: Inter, system-ui, sans-serif">
+    <div class="hero-row" style="position: relative; z-index: 1; min-height: calc(100vh - 66px); max-width: 1280px; margin: 0 auto; padding: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 40px">
+
+    <div class="hero-left" style="flex: 0 0 580px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 24px; animation: rise .7s ease .05s both">
+        <div style="position: relative; flex: none; width: 128px; height: 128px">
+          <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 210deg, var(--cy), var(--pk), var(--vi), var(--cy)); box-shadow: 0 0 40px -6px rgba(var(--vi-rgb), .6); animation: spin 9s linear infinite"></div>
+          <img src="assets/profile.jpg" alt="Raghuveer Draksharam" style="position: absolute; left: 4px; top: 4px; width: 120px; height: 120px; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--bg); object-fit: cover; object-position: 50% 18%; background: var(--raise)">
+          <span aria-hidden="true" style="position: absolute; right: 7px; bottom: 9px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: var(--em); border: 3px solid var(--bg); animation: gpulse 1.8s infinite"></span>
+        </div>
+        <div style="min-width: 0">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em">Raghuveer Draksharam</div>
+          <div style="margin-top: 6px; font-size: 15px; color: var(--tx2)">MS Computer Science · Stony Brook University</div>
+          <div style="display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 12px; border: 1px solid rgba(var(--em-rgb), .45); border-radius: 999px; background: rgba(var(--em-rgb), .08); font-size: 12.5px; font-weight: 700; color: var(--em)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--em)"></span>Open to software + ML roles</div>
+        </div>
+      </div>
+      <h1 style="margin: 34px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 74px; line-height: 1.02; letter-spacing: -0.04em; animation: rise .8s ease .18s both"><span style="background: linear-gradient(100deg, var(--cy), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: var(--glow-cy)">Software</span> <span style="color: var(--pk)">+</span> <span style="background: linear-gradient(100deg, var(--vi), var(--fu)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: var(--glow-vi)">ML</span><br>engineer.</h1>
+      <p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--tx2); animation: rise .8s ease .3s both">I build backend services, web apps and ML systems, and I'm happiest where they meet: <span style="color: var(--tx)">real products with a model inside.</span> Industry experience at ADP, Clarivate and Kloudspot.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; animation: rise .8s ease .42s both">
+        <a class="btn" href="#projects" style="padding: 14px 22px; background: var(--cy); color: var(--on-cy); border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px">See the projects →</a>
+        <a class="ghost" href="#ask" style="display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border: 1px solid var(--vib); background: rgba(var(--vi-rgb), .1); border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="var(--vi)"></path></svg>Ask my AI twin</a>
+        <a class="ghost" href="#contact" style="padding: 13px 20px; border: 1px solid var(--line); background: rgba(var(--card-rgb), .7); border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px">Contact</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 34px; animation: rise .8s ease .54s both">
+        @for (s of v.stats; track $index) {
+          <div style="padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(var(--card-rgb), .72)">
+            <div attr.style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; {{ s.style }}">{{ s.v }}</div>
+            <div style="margin-top: 7px; font-size: 12.5px; line-height: 1.35; color: var(--tx2)">{{ s.l }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero-card" style="flex: 0 0 580px; box-sizing: border-box; padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: rgba(var(--card-rgb), .78); box-shadow: 0 30px 80px -40px rgba(var(--shadow-rgb), calc(.95 * var(--shadow-k))), 0 0 0 1px rgba(var(--vi-rgb), .06); animation: rise .9s ease .25s both">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--tx3)">
+        <span style="display: inline-flex; align-items: center; gap: 8px; color: var(--tx2)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 10px var(--cy)"></span>embedding_space.live</span>
+        <span>n = 297 · perplexity 30 · vibes: positive</span>
+      </div>
+      <div role="group" aria-label="Choose a view of the latent space" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px">
+        @for (m of v.modes; track $index) {<button type="button" class="seg" (click)="m.pick($event)" attr.style="position: relative; overflow: hidden; padding: 11px 8px; border-radius: 11px; font: 700 13px Inter, sans-serif; cursor: pointer; {{ m.style }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: .7; margin-right: 6px">{{ m.n }}</span>{{ m.label }}<span aria-hidden="true" attr.style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--cy), var(--pk), var(--vi)); {{ m.bar }}"></span></button>}
+      </div>
+      <div style="position: relative; width: 544px; height: 480px; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--plot)">
+        <svg aria-hidden="true" width="544" height="480" viewBox="0 0 544 480" style="position: absolute; left: 0; top: 0">
+          <defs>
+            <radialGradient id="heroGL"><stop offset="0" stop-color="var(--cy)" stop-opacity=".18"></stop><stop offset="1" stop-color="var(--cy)" stop-opacity="0"></stop></radialGradient>
+            <radialGradient id="heroGR"><stop offset="0" stop-color="var(--vi)" stop-opacity=".2"></stop><stop offset="1" stop-color="var(--vi)" stop-opacity="0"></stop></radialGradient>
+            <clipPath id="heroCL"><circle cx="182" cy="259" r="147"></circle></clipPath>
+            <linearGradient id="heroTR" x1="0" x2="1"><stop offset="0" stop-color="var(--cy)"></stop><stop offset=".5" stop-color="var(--pk)"></stop><stop offset="1" stop-color="var(--vi)"></stop></linearGradient>
+          </defs>
+          <g attr.style="{{ v.ringStyle }}">
+            <circle cx="182" cy="259" r="147" fill="url(#heroGL)"></circle>
+            <circle cx="362" cy="259" r="147" fill="url(#heroGR)"></circle>
+            <circle cx="362" cy="259" r="147" fill="rgba(var(--pk-rgb), .09)" clip-path="url(#heroCL)"></circle>
+            <circle cx="182" cy="259" r="147" fill="none" stroke="var(--cy)" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="3 8" style="animation: march 14s linear infinite"></circle>
+            <circle cx="362" cy="259" r="147" fill="none" stroke="var(--vi)" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="3 8" style="animation: march 14s linear infinite reverse"></circle>
+          </g>
+          <g attr.style="{{ v.edgeStyle }}"><path d="M0 0" fill="none" stroke="var(--cy)" stroke-opacity=".3" stroke-width="1" attr.style="{{ v.edges.L }}"></path><path d="M0 0" fill="none" stroke="var(--vi)" stroke-opacity=".32" stroke-width="1" attr.style="{{ v.edges.R }}"></path><path d="M0 0" fill="none" stroke="var(--pk)" stroke-opacity=".4" stroke-width="1" attr.style="{{ v.edges.P }}"></path></g>
+          <path d="M0 0" fill="none" stroke="url(#heroTR)" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="16 200" stroke-dashoffset="16" attr.style="{{ v.ex.trail }}"></path>
+        </svg>
+        <div aria-hidden="true" attr.style="position: absolute; left: 272px; top: 262px; width: 190px; height: 240px; margin: -120px 0 0 -95px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--pk-rgb), .2), rgba(var(--pk-rgb), 0)); transition: opacity .8s .9s; {{ v.showStyle }}"></div>
+        <div aria-hidden="true" style="position: absolute; inset: 0">
+          @for (d of v.dots; track $index) {<span attr.style="position: absolute; transition: left 1.4s cubic-bezier(.65,0,.25,1), top 1.4s cubic-bezier(.65,0,.25,1); {{ d.pos }}"><span attr.style="display: block; {{ d.tw }}"><span attr.style="display: block; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; transition: background-color .8s, box-shadow .8s; {{ d.dot }}"></span></span></span>}
+        </div>
+        <div attr.style="position: absolute; left: 14px; top: 13px; display: flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--cy); transition: opacity .6s .5s; {{ v.showStyle }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 8px var(--cy)"></span>SOFTWARE ENGINEERING</div>
+        <div attr.style="position: absolute; right: 14px; top: 13px; display: flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--vi); transition: opacity .6s .5s; {{ v.showStyle }}">MACHINE LEARNING<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--vi); box-shadow: 0 0 8px var(--vi)"></span></div>
+        @for (s of v.subs; track $index) {<div attr.style="position: absolute; transform: translate(-50%, -50%); transition: opacity .6s; {{ s.pos }}"><div attr.style="padding: 3px 8px; border-radius: 6px; background: rgba(var(--bg-rgb), .88); white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; {{ s.style }}">{{ s.t }}</div></div>}
+        <div attr.style="position: absolute; left: 272px; top: 394px; transform: translateX(-50%); transition: opacity .6s .9s; {{ v.showStyle }}">
+          <div attr.style="display: flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid rgba(var(--pk-rgb), .7); border-radius: 999px; background: rgba(var(--bg-rgb), .9); white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--pk); {{ v.ex.lens }}"><span style="color: var(--cy)">Software</span>∩<span style="color: var(--vi)">ML</span><span style="color: var(--tx3)">·</span><span style="color: var(--tx)">where I work best</span></div>
+        </div>
+        <div attr.style="position: absolute; max-width: 196px; padding: 8px 11px; border-radius: 11px; background: var(--raise); font-size: 12px; line-height: 1.45; color: var(--tx); box-shadow: 0 12px 26px -10px rgba(var(--shadow-rgb), calc(.9 * var(--shadow-k))); {{ v.ex.bubble }}"><span attr.style="display: block; margin-bottom: 2px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; {{ v.ex.fromStyle }}">{{ v.ex.from }}</span>{{ v.ex.msg }}</div>
+        <div aria-hidden="true" attr.style="position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--comet); box-shadow: var(--comet-glow); offset-rotate: 0deg; opacity: 0; {{ v.ex.head }}"></div>
+        <div aria-hidden="true" attr.style="position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2px solid var(--pk); opacity: 0; {{ v.ex.ripple }}"></div>
+        <div style="position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--tx2)"><span attr.style="width: 7px; height: 7px; border-radius: 50%; {{ v.st.dot }}"></span>{{ v.st.text }}</div>
+      </div>
+      <p style="margin: 12px 2px 0; min-height: 44px; font-size: 14px; line-height: 1.55; color: var(--tx2)">{{ v.caption }}</p>
+    </div>
+  </div>
+</div>

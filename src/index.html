@@ -1,18 +1,27 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Raghuveer Draksharam | Portfolio</title>
+  <title>Raghuveer Draksharam · Software + ML engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+  <meta name="description" content="Raghuveer Draksharam, software and ML engineer. MS CS at Stony Brook. Backend services, web apps and ML systems, and the place where they meet.">
+  <meta name="theme-color" content="#060A18">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // Pick the theme before the page paints: saved choice, else the system setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('rd-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<body data-theme="dark">
+<body>
   <app-root></app-root>
 </body>
 </html>
