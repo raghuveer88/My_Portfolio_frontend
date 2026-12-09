@@ -6,14 +6,14 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Raghuveer Draksharam, software and ML engineer. MS CS at Stony Brook. Backend services, web apps and ML systems, and the place where they meet.">
-  <meta name="theme-color" content="#060A18">
+  <meta name="theme-color" content="#F5F7FC">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <script>
-    // Pick the theme before the page paints: saved choice, else the system setting.
+    // Pick the theme before the page paints: the visitor's saved choice, else light.
     (function () {
       var t = null;
       try { t = localStorage.getItem('rd-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (t !== 'light' && t !== 'dark') t = 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>

@@ -1,58 +1,5 @@
-/* Theme tokens: dark is the default, light follows [data-theme="light"]. Generated with the design. */
+/* Theme tokens: light is the default, dark follows [data-theme="dark"]. Generated with the design. */
 :root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #060A18;
-  --card: #0B1126;
-  --raise: #111A36;
-  --line: #222C52;
-  --tx: #EDF0FF;
-  --tx2: #AEB6DC;
-  --tx3: #8089B3;
-  --cy: #22D3EE;
-  --vi: #A78BFA;
-  --pk: #F472B6;
-  --em: #34D399;
-  --am: #FBBF24;
-  --co: #FB7185;
-  --sky: #38BDF8;
-  --fu: #E879F9;
-  --cy2: #67E8F9;
-  --vi2: #C4B5FD;
-  --pk2: #F9A8D4;
-  --dim: #3B4677;
-  --vib: #5B4BB8;
-  --on-cy: #041018;
-  --on-em: #04140D;
-  --plot: #070C1E;
-  --track: #1A2346;
-  --lane: #0F1733;
-  --base: #2A3460;
-  --edge: #28325C;
-  --line2: #2E3A6B;
-  --vline: #33307A;
-  --cline: #1E4B63;
-  --vbg: #0F1736;
-  --ubg: #1B2550;
-  --cy-rgb: 34, 211, 238;
-  --vi-rgb: 167, 139, 250;
-  --pk-rgb: 244, 114, 182;
-  --em-rgb: 52, 211, 153;
-  --am-rgb: 251, 191, 36;
-  --co-rgb: 251, 113, 133;
-  --grid-rgb: 129, 140, 248;
-  --bg-rgb: 6, 10, 24;
-  --card-rgb: 11, 17, 38;
-  --inv-rgb: 255, 255, 255;
-  --on-cy-rgb: 4, 16, 24;
-  --shadow-rgb: 0, 0, 0;
-  --shadow-k: 1;
-  --comet: #FFFFFF;
-  --comet-glow: 0 0 8px #FFFFFF, 0 0 20px #F472B6;
-  --glow-cy: drop-shadow(0 0 24px rgba(34, 211, 238, .35));
-  --glow-vi: drop-shadow(0 0 24px rgba(167, 139, 250, .4));
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #F5F7FC;
@@ -104,4 +51,57 @@
   --comet-glow: 0 0 0 3px rgba(219, 39, 119, .22), 0 0 14px rgba(219, 39, 119, .7);
   --glow-cy: none;
   --glow-vi: none;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060A18;
+  --card: #0B1126;
+  --raise: #111A36;
+  --line: #222C52;
+  --tx: #EDF0FF;
+  --tx2: #AEB6DC;
+  --tx3: #8089B3;
+  --cy: #22D3EE;
+  --vi: #A78BFA;
+  --pk: #F472B6;
+  --em: #34D399;
+  --am: #FBBF24;
+  --co: #FB7185;
+  --sky: #38BDF8;
+  --fu: #E879F9;
+  --cy2: #67E8F9;
+  --vi2: #C4B5FD;
+  --pk2: #F9A8D4;
+  --dim: #3B4677;
+  --vib: #5B4BB8;
+  --on-cy: #041018;
+  --on-em: #04140D;
+  --plot: #070C1E;
+  --track: #1A2346;
+  --lane: #0F1733;
+  --base: #2A3460;
+  --edge: #28325C;
+  --line2: #2E3A6B;
+  --vline: #33307A;
+  --cline: #1E4B63;
+  --vbg: #0F1736;
+  --ubg: #1B2550;
+  --cy-rgb: 34, 211, 238;
+  --vi-rgb: 167, 139, 250;
+  --pk-rgb: 244, 114, 182;
+  --em-rgb: 52, 211, 153;
+  --am-rgb: 251, 191, 36;
+  --co-rgb: 251, 113, 133;
+  --grid-rgb: 129, 140, 248;
+  --bg-rgb: 6, 10, 24;
+  --card-rgb: 11, 17, 38;
+  --inv-rgb: 255, 255, 255;
+  --on-cy-rgb: 4, 16, 24;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-k: 1;
+  --comet: #FFFFFF;
+  --comet-glow: 0 0 8px #FFFFFF, 0 0 20px #F472B6;
+  --glow-cy: drop-shadow(0 0 24px rgba(34, 211, 238, .35));
+  --glow-vi: drop-shadow(0 0 24px rgba(167, 139, 250, .4));
 }
